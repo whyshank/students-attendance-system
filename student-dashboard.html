@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Attendance System</title>
+    <link rel="stylesheet" href="dash.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <svg viewBox="0 0 64 64">
+                <path d="M 38,16 A 7,7 0 1,1 24,16 A 7,7 0 1,1 38,16 Z" />
+                <path d="M 18,44 C 18,34 25,28 35,28 C 39,28 42,29 44,31 L 38,36 C 36,34 33,34 31,34 C 25,34 22,38 22,44 Z" />
+                <path d="M 18,44 L 46,44 L 46,40 L 18,40 Z" />
+            </svg>
+            <h2>Attendance Sys</h2>
+        </div>
+        
+        <div class="student-profile">
+            <div class="avatar">SK</div>
+            <div class="student-name">Shashank Kumar</div>
+            <div class="student-id">ID: 58742</div>
+            <div class="student-id" style="margin-top: 5px;">B.Sc. Computer Science</div>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="#" class="nav-link active"><span>📊</span> Dashboard</a></li>
+            <li class="nav-item"><a href="#" class="nav-link"><span>📅</span> Daily Schedule</a></li>
+            <li class="nav-item"><a href="#" class="nav-link"><span>📝</span> Leave Requests</a></li>
+            <li class="nav-item"><a href="#" class="nav-link"><span>⚙️</span> Settings</a></li>
+        </ul>
+
+        <a href="login.html" class="logout-btn">Log Out</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="top-bar">
+            <h1 class="page-title">Welcome back, Shashank! 👋</h1>
+            <div class="date-display">October 12, 2026</div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span>Total Attendance</span>
+                    <div class="stat-icon icon-blue">📈</div>
+                </div>
+                <div class="stat-value">82%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span>Classes Present</span>
+                    <div class="stat-icon icon-green">✔️</div>
+                </div>
+                <div class="stat-value">45</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span>Classes Absent</span>
+                    <div class="stat-icon icon-red">❌</div>
+                </div>
+                <div class="stat-value">10</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span>Approved Leaves</span>
+                    <div class="stat-icon icon-orange">📄</div>
+                </div>
+                <div class="stat-value">2</div>
+            </div>
+        </div>
+
+        <!-- Day-Wise Attendance + Click-to-Reveal HW & Assignments -->
+        <div class="dashboard-grid" id="dashboardGrid">
+
+            <!-- Left Column: Day-Wise Attendance -->
+            <section class="panel-card">
+                <div class="panel-header">
+                    <div>
+                        <h3 class="section-title">Day-Wise Attendance</h3>
+                        <p class="section-hint">Click on any date to view its Homework and Assignments</p>
+                    </div>
+                    <div class="date-input-group">
+                        <label for="attendanceDate">Check Date:</label>
+                        <input type="date" id="attendanceDate" class="date-input">
+                    </div>
+                </div>
+
+                <!-- Clickable Day-Wise Log Table -->
+                <div class="table-wrapper">
+                    <table class="day-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Day</th>
+                                <th>Sessions</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="dayTableBody">
+                            <!-- Rows rendered by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Right Column: Hidden until a date is clicked -->
+            <aside class="details-column hidden" id="dayDetailsPanel">
+
+                <!-- Selected Day Summary Card -->
+                <div class="panel-card selected-day-card">
+                    <div class="selected-day-top">
+                        <div>
+                            <span class="banner-label">Selected Date</span>
+                            <h4 id="detailDateTitle">--</h4>
+                            <p id="detailSessionsText">--</p>
+                        </div>
+                        <button type="button" class="close-details-btn" id="closeDetailsBtn" title="Close">✕</button>
+                    </div>
+                    <div class="selected-day-footer">
+                        <span class="status-caption">Attendance Status:</span>
+                        <span class="badge" id="detailStatusBadge">--</span>
+                    </div>
+                </div>
+
+                <!-- Dedicated Homework Section -->
+                <section class="panel-card task-section-card hw-card">
+                    <div class="task-section-header">
+                        <h3 class="task-section-title">📚 Homework</h3>
+                        <span class="count-pill hw-pill" id="hwCount">0</span>
+                    </div>
+                    <div id="homeworkList">
+                        <!-- Homework items rendered by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Dedicated Assignments Section -->
+                <section class="panel-card task-section-card assignment-card">
+                    <div class="task-section-header">
+                        <h3 class="task-section-title">📝 Assignments</h3>
+                        <span class="count-pill assignment-pill" id="assignmentCount">0</span>
+                    </div>
+                    <div id="assignmentList">
+                        <!-- Assignment items rendered by JavaScript -->
+                    </div>
+                </section>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Interactive Script (Replace dayRecords with backend fetch later) -->
+    <script>
+        const dayRecords = {
+            "2026-09-21": {
+                label: "Sep 21, 2026",
+                day: "Monday",
+                status: "Present",
+                sessions: "1 Session (M9L01)",
+                homework: [
+                    { session: "M9L01", text: "Find the GCD of 3587 and 1819." },
+                    { session: "M9L01", text: "Find the GCD of 704 and 407." }
+                ],
+                assignments: []
+            },
+            "2026-09-19": {
+                label: "Sep 19, 2026",
+                day: "Saturday",
+                status: "Absent",
+                sessions: "2 Sessions (M8L01, M8L02)",
+                homework: [],
+                assignments: [
+                    { session: "M8L02", text: "Perform Counting Sort in Lab" },
+                    { session: "M8L01", text: "Perform Ex. 3 from DBMS Workbook" },
+                    { session: "M8L01", text: "Perform Sample Ex. 1 at home" }
+                ]
+            },
+            "2026-09-12": {
+                label: "Sep 12, 2026",
+                day: "Saturday",
+                status: "Present",
+                sessions: "1 Session (M3L02)",
+                homework: [
+                    { session: "M3L02", text: "Find remainder when 8^401 is divided by 13." },
+                    { session: "M3L02", text: "Find the unit digit of 7^352." }
+                ],
+                assignments: []
+            },
+            "2026-09-11": {
+                label: "Sep 11, 2026",
+                day: "Friday",
+                status: "Present",
+                sessions: "2 Sessions (M2L01, M2L02)",
+                homework: [
+                    { session: "M2L02", text: "Solve q2, q4, q9, q14 from page no. 420" },
+                    { session: "M2L02", text: "Solve ex. 10, 11 from page no. 424" }
+                ],
+                assignments: []
+            }
+        };
+
+        const dashboardGrid = document.getElementById("dashboardGrid");
+        const dayDetailsPanel = document.getElementById("dayDetailsPanel");
+        const closeDetailsBtn = document.getElementById("closeDetailsBtn");
+        const dateInput = document.getElementById("attendanceDate");
+        const dayTableBody = document.getElementById("dayTableBody");
+
+        const detailDateTitle = document.getElementById("detailDateTitle");
+        const detailSessionsText = document.getElementById("detailSessionsText");
+        const detailStatusBadge = document.getElementById("detailStatusBadge");
+
+        const hwCount = document.getElementById("hwCount");
+        const homeworkList = document.getElementById("homeworkList");
+        const assignmentCount = document.getElementById("assignmentCount");
+        const assignmentList = document.getElementById("assignmentList");
+
+        let selectedDate = null;
+
+        function getBadgeClass(status) {
+            if (status === "Present") return "badge badge-present";
+            if (status === "Absent") return "badge badge-absent";
+            if (status === "Leave") return "badge badge-leave";
+            return "badge badge-neutral";
+        }
+
+        function formatDisplayDate(isoDate) {
+            const d = new Date(isoDate + "T00:00:00");
+            return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+        }
+
+        function renderTable() {
+            dayTableBody.innerHTML = "";
+            Object.keys(dayRecords).forEach(dateKey => {
+                const rec = dayRecords[dateKey];
+                const tr = document.createElement("tr");
+                tr.className = "day-row" + (dateKey === selectedDate ? " active-row" : "");
+                tr.innerHTML = `
+                    <td><strong>${rec.label}</strong></td>
+                    <td>${rec.day}</td>
+                    <td>${rec.sessions}</td>
+                    <td><span class="${getBadgeClass(rec.status)}">${rec.status}</span></td>
+                    <td class="row-arrow">›</td>
+                `;
+                tr.addEventListener("click", () => {
+                    if (selectedDate === dateKey) {
+                        closeDetails();
+                    } else {
+                        dateInput.value = dateKey;
+                        openDetails(dateKey);
+                    }
+                });
+                dayTableBody.appendChild(tr);
+            });
+        }
+
+        function openDetails(dateKey) {
+            selectedDate = dateKey;
+            const rec = dayRecords[dateKey];
+
+            // Reveal right-side panel
+            dashboardGrid.classList.add("details-open");
+            dayDetailsPanel.classList.remove("hidden");
+            renderTable();
+
+            if (!rec) {
+                detailDateTitle.textContent = formatDisplayDate(dateKey);
+                detailSessionsText.textContent = "No sessions recorded on this date.";
+                detailStatusBadge.className = "badge badge-neutral";
+                detailStatusBadge.textContent = "No Record";
+
+                hwCount.textContent = "0";
+                homeworkList.innerHTML = `<div class="empty-tasks">No homework given on this date.</div>`;
+
+                assignmentCount.textContent = "0";
+                assignmentList.innerHTML = `<div class="empty-tasks">No assignments given on this date.</div>`;
+                return;
+            }
+
+            // Fill Day Summary
+            detailDateTitle.textContent = `${rec.label} (${rec.day})`;
+            detailSessionsText.textContent = rec.sessions;
+            detailStatusBadge.className = getBadgeClass(rec.status);
+            detailStatusBadge.textContent = rec.status;
+
+            // Fill Homework Section
+            hwCount.textContent = rec.homework.length;
+            if (rec.homework.length > 0) {
+                homeworkList.innerHTML = rec.homework.map(hw => `
+                    <div class="task-item">
+                        <span class="task-icon hw-icon">►</span>
+                        <div>
+                            <span class="task-session-tag hw-tag">${hw.session}</span>
+                            <span>${hw.text}</span>
+                        </div>
+                    </div>
+                `).join("");
+            } else {
+                homeworkList.innerHTML = `<div class="empty-tasks">No homework for this date.</div>`;
+            }
+
+            // Fill Assignments Section
+            assignmentCount.textContent = rec.assignments.length;
+            if (rec.assignments.length > 0) {
+                assignmentList.innerHTML = rec.assignments.map(asgn => `
+                    <div class="task-item">
+                        <span class="task-icon assignment-icon">►</span>
+                        <div>
+                            <span class="task-session-tag assignment-tag">${asgn.session}</span>
+                            <span>${asgn.text}</span>
+                        </div>
+                    </div>
+                `).join("");
+            } else {
+                assignmentList.innerHTML = `<div class="empty-tasks">No assignments for this date.</div>`;
+            }
+        }
+
+        function closeDetails() {
+            selectedDate = null;
+            dateInput.value = "";
+            dashboardGrid.classList.remove("details-open");
+            dayDetailsPanel.classList.add("hidden");
+            renderTable();
+        }
+
+        dateInput.addEventListener("change", (e) => {
+            if (e.target.value) {
+                openDetails(e.target.value);
+            } else {
+                closeDetails();
+            }
+        });
+
+        closeDetailsBtn.addEventListener("click", closeDetails);
+
+        // Initial render: table only (HW & Assignments stay hidden until a date is clicked)
+        renderTable();
+    </script>
+
+</body>
+</html>

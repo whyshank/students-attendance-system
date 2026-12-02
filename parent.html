@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance System - Welcome</title>
+    <link rel="stylesheet" href="parent.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="brand">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 64 64">
+                        <path d="M 38,16 A 7,7 0 1,1 24,16 A 7,7 0 1,1 38,16 Z" />
+                        <path d="M 18,44 C 18,34 25,28 35,28 C 39,28 42,29 44,31 L 38,36 C 36,34 33,34 31,34 C 25,34 22,38 22,44 Z" />
+                        <path d="M 18,44 L 46,44 L 46,40 L 18,40 Z" />
+                    </svg>
+                </div>
+                <span class="brand-name">Attendance Sys</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home" class="scroll-link">Home</a></li>
+                <li><a href="#features" class="scroll-link">Features</a></li>
+                <li><a href="#queries" class="scroll-link">Supported Queries</a></li>
+                <li><a href="#about" class="scroll-link">About</a></li>
+                <li><a href="#contact" class="scroll-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="register.html" class="btn-text">Register</a>
+                <a href="login.html" class="btn-nav-register">Sign In</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Every Class. Every Record. All in One Place.</h1>
+
+            <p class="hero-description">
+                A simpler way to stay connected with academic life. Keep track of daily attendance, stay updated on homework and assignments, and manage classroom activities through one organized platform.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="register.html" class="btn-primary">Get Started</a>
+                <a href="login.html" class="btn-secondary">Enter Portal</a>
+            </div>
+        </div>
+
+        <div class="hero-graphic">
+            <div class="graphic-stat purple">
+                <span class="stat-label">Attendance Records</span>
+                <span class="stat-value">Day by Day</span>
+            </div>
+
+            <div class="graphic-stat">
+                <span class="stat-label">Academic Updates</span>
+                <span class="stat-value">Always Organized</span>
+            </div>
+
+            <div class="graphic-stat success">
+                <span class="stat-label">Classroom Management</span>
+                <span class="stat-value">One Platform</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Designed for Educational Excellence</h2>
+                <p class="section-subtitle">Key features built to simplify institution management</p>
+            </div>
+
+            <div class="grid-features">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Frictionless Login</h3>
+                    <p class="feature-text">No need to select your role manually. Our system reads your ID and instantly routes you to the correct dashboard.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Real-Time Analytics</h3>
+                    <p class="feature-text">Track daily and monthly attendance percentages across departments with interactive visual charts and session logs.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">👤</div>
+                    <h3 class="feature-title">Self-Service Portals</h3>
+                    <p class="feature-text">Dedicated hubs for Students to check progress, Teachers to mark rolls, and Admins to manage the system structure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supported Queries Section -->
+    <section class="queries-section" id="queries">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Supported Database Queries</h2>
+                <p class="section-subtitle">PostgreSQL queries powering attendance analytics, coursework tracking, and syllabus reports</p>
+                <div class="queries-toolbar">
+                    <button type="button" class="btn-outline-sm" id="toggleAllQueries">Expand All Queries</button>
+                </div>
+            </div>
+
+            <div class="queries-list">
+
+                <!-- Query 1 -->
+                <article class="query-card">
+                    <button type="button" class="query-header" aria-expanded="false">
+                        <div class="query-meta">
+                            <span class="query-number">Q1</span>
+                            <div class="query-title-group">
+                                <h3 class="query-title">Subject-Wise Attendance Status of a Student</h3>
+                                <p class="query-desc">Retrieves a specific student's attendance statuses grouped across all subjects covered in sessions.</p>
+                            </div>
+                        </div>
+                        <div class="query-header-right">
+                            <span class="query-tag tag-blue">Multi-Table Join</span>
+                            <span class="query-chevron">▾</span>
+                        </div>
+                    </button>
+                    <div class="query-body">
+                        <div class="sql-box">
+                            <div class="sql-box-bar">
+                                <span>PostgreSQL Query</span>
+                                <button type="button" class="copy-sql-btn">Copy SQL</button>
+                            </div>
+<pre><code>SELECT s.student_id, s.student_name, t.subject_code, stat.status
+FROM students AS s
+JOIN status AS stat ON s.student_id = stat.student_id
+JOIN session_topics AS stp ON stat.session_id = stp.session_id
+JOIN topics AS t ON stp.topic_no = t.topic_no
+WHERE s.student_id = '58742'
+GROUP BY s.student_id, s.student_name, t.subject_code, stat.status;</code></pre>
+                        </div>
+
+                        <div class="output-block">
+                            <div class="output-label">Sample Output <span>(6 rows)</span></div>
+                            <div class="query-table-wrap">
+                                <table class="query-table">
+                                    <thead>
+                                        <tr>
+                                            <th>student_id</th>
+                                            <th>student_name</th>
+                                            <th>subject_code</th>
+                                            <th>status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>58742</td><td>Shashank Kumar</td><td>24ArGerU2401</td><td><span class="status-pill pill-absent">Absent</span></td></tr>
+                                        <tr><td>58742</td><td>Shashank Kumar</td><td>24ArGerU2401</td><td><span class="status-pill pill-present">Present</span></td></tr>
+                                        <tr><td>58742</td><td>Shashank Kumar</td><td>24CsCmpU3101</td><td><span class="status-pill pill-present">Present</span></td></tr>
+                                        <tr><td>58742</td><td>Shashank Kumar</td><td>24CsCmpU3102</td><td><span class="status-pill pill-present">Present</span></td></tr>
+                                        <tr><td>58742</td><td>Shashank Kumar</td><td>24CsMatU3301</td><td><span class="status-pill pill-absent">Absent</span></td></tr>
+                                        <tr><td>58742</td><td>Shashank Kumar</td><td>24CsMatU3301</td><td><span class="status-pill pill-present">Present</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Query 2 -->
+                <article class="query-card">
+                    <button type="button" class="query-header" aria-expanded="false">
+                        <div class="query-meta">
+                            <span class="query-number">Q2</span>
+                            <div class="query-title-group">
+                                <h3 class="query-title">Total &amp; Absent Student Count for a Session</h3>
+                                <p class="query-desc">Counts total students recorded and how many were marked absent in a particular lecture session.</p>
+                            </div>
+                        </div>
+                        <div class="query-header-right">
+                            <span class="query-tag tag-green">Aggregation</span>
+                            <span class="query-chevron">▾</span>
+                        </div>
+                    </button>
+                    <div class="query-body">
+                        <div class="sql-box">
+                            <div class="sql-box-bar">
+                                <span>PostgreSQL Queries</span>
+                                <button type="button" class="copy-sql-btn">Copy SQL</button>
+                            </div>
+<pre><code>-- Total students recorded in session M2L01
+SELECT COUNT(student_id)
+FROM status
+WHERE session_id = 'M2L01';
+
+-- Absent students count in session M2L01
+SELECT session_id, COUNT(student_id)
+FROM status
+WHERE session_id = 'M2L01' AND status = 'Absent'
+GROUP BY session_id;</code></pre>
+                        </div>
+
+                        <div class="output-split">
+                            <div class="output-block">
+                                <div class="output-label">Total Students in M2L01 <span>(1 row)</span></div>
+                                <div class="query-table-wrap">
+                                    <table class="query-table">
+                                        <thead>
+                                            <tr><th>count</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td><strong>13</strong></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="output-block">
+                                <div class="output-label">Absent Students in M2L01 <span>(1 row)</span></div>
+                                <div class="query-table-wrap">
+                                    <table class="query-table">
+                                        <thead>
+                                            <tr><th>session_id</th><th>count</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>M2L01</td><td><strong>5</strong></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Query 3 -->
+                <article class="query-card">
+                    <button type="button" class="query-header" aria-expanded="false">
+                        <div class="query-meta">
+                            <span class="query-number">Q3</span>
+                            <div class="query-title-group">
+                                <h3 class="query-title">Session-Wise Assignments Directory</h3>
+                                <p class="query-desc">Lists all lab and workbook assignments sorted by their linked session ID.</p>
+                            </div>
+                        </div>
+                        <div class="query-header-right">
+                            <span class="query-tag tag-orange">Coursework</span>
+                            <span class="query-chevron">▾</span>
+                        </div>
+                    </button>
+                    <div class="query-body">
+                        <div class="sql-box">
+                            <div class="sql-box-bar">
+                                <span>PostgreSQL Query</span>
+                                <button type="button" class="copy-sql-btn">Copy SQL</button>
+                            </div>
+<pre><code>SELECT *
+FROM assignments
+ORDER BY session_id;</code></pre>
+                        </div>
+
+                        <div class="output-block">
+                            <div class="output-label">Sample Output <span>(3 rows)</span></div>
+                            <div class="query-table-wrap">
+                                <table class="query-table">
+                                    <thead>
+                                        <tr>
+                                            <th>assignment_no</th>
+                                            <th>description</th>
+                                            <th>session_id</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>116</td><td>Perform Ex. 3 from DBMS Workbook</td><td>M8L01</td></tr>
+                                        <tr><td>216</td><td>Perform Sample Ex. 1 at home</td><td>M8L01</td></tr>
+                                        <tr><td>16</td><td>Perform Counting Sort in Lab</td><td>M8L02</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Query 4 -->
+                <article class="query-card">
+                    <button type="button" class="query-header" aria-expanded="false">
+                        <div class="query-meta">
+                            <span class="query-number">Q4</span>
+                            <div class="query-title-group">
+                                <h3 class="query-title">Session-Wise Homework Directory</h3>
+                                <p class="query-desc">Displays all assigned homework exercises ordered chronologically by session ID.</p>
+                            </div>
+                        </div>
+                        <div class="query-header-right">
+                            <span class="query-tag tag-orange">Coursework</span>
+                            <span class="query-chevron">▾</span>
+                        </div>
+                    </button>
+                    <div class="query-body">
+                        <div class="sql-box">
+                            <div class="sql-box-bar">
+                                <span>PostgreSQL Query</span>
+                                <button type="button" class="copy-sql-btn">Copy SQL</button>
+                            </div>
+<pre><code>SELECT *
+FROM homework
+ORDER BY session_id;</code></pre>
+                        </div>
+
+                        <div class="output-block">
+                            <div class="output-label">Sample Output <span>(9 rows)</span></div>
+                            <div class="query-table-wrap">
+                                <table class="query-table">
+                                    <thead>
+                                        <tr>
+                                            <th>homework_no</th>
+                                            <th>description</th>
+                                            <th>session_id</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>22</td><td>Solve exercise from arbeitsbuch.</td><td>M11L01</td></tr>
+                                        <tr><td>19</td><td>Solve exercise from arbeitsbuch.</td><td>M12L01</td></tr>
+                                        <tr><td>21</td><td>Solve exercise from arbeitsbuch.</td><td>M17L01</td></tr>
+                                        <tr><td>12</td><td>Solve q2, q4, q9, q14 from page no. 420</td><td>M2L02</td></tr>
+                                        <tr><td>13</td><td>Solve ex. 10, 11 from page no. 424</td><td>M2L02</td></tr>
+                                        <tr><td>15</td><td>Find the unit digit of 7^352.</td><td>M3L02</td></tr>
+                                        <tr><td>14</td><td>Find remainder when 8^401 is divided by 13.</td><td>M3L02</td></tr>
+                                        <tr><td>17</td><td>Find the GCD of 704 and 407.</td><td>M9L01</td></tr>
+                                        <tr><td>16</td><td>Find the GCD of 3587 and 1819.</td><td>M9L01</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Query 5 -->
+                <article class="query-card">
+                    <button type="button" class="query-header" aria-expanded="false">
+                        <div class="query-meta">
+                            <span class="query-number">Q5</span>
+                            <div class="query-title-group">
+                                <h3 class="query-title">List of Students on Approved Leave</h3>
+                                <p class="query-desc">Fetches names of all students whose attendance status is recorded as Leave.</p>
+                            </div>
+                        </div>
+                        <div class="query-header-right">
+                            <span class="query-tag tag-green">Leave Tracking</span>
+                            <span class="query-chevron">▾</span>
+                        </div>
+                    </button>
+                    <div class="query-body">
+                        <div class="sql-box">
+                            <div class="sql-box-bar">
+                                <span>PostgreSQL Query</span>
+                                <button type="button" class="copy-sql-btn">Copy SQL</button>
+                            </div>
+<pre><code>SELECT s.student_name
+FROM students AS s, status AS st
+WHERE s.student_id = st.student_id AND status = 'Leave';</code></pre>
+                        </div>
+
+                        <div class="output-block">
+                            <div class="output-label">Sample Output <span>(2 rows)</span></div>
+                            <div class="query-table-wrap">
+                                <table class="query-table">
+                                    <thead>
+                                        <tr><th>student_name</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Aryan Chandilkar</td></tr>
+                                        <tr><td>Aryan Bhoite</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Query 6 -->
+                <article class="query-card">
+                    <button type="button" class="query-header" aria-expanded="false">
+                        <div class="query-meta">
+                            <span class="query-number">Q6</span>
+                            <div class="query-title-group">
+                                <h3 class="query-title">Average Attendance by Session, Topic &amp; Subject</h3>
+                                <p class="query-desc">Computes multi-level attendance percentages (Session, Topic, and overall Subject rollup) using PostgreSQL GROUPING SETS.</p>
+                            </div>
+                        </div>
+                        <div class="query-header-right">
+                            <span class="query-tag tag-purple">GROUPING SETS</span>
+                            <span class="query-chevron">▾</span>
+                        </div>
+                    </button>
+                    <div class="query-body">
+                        <div class="sql-box">
+                            <div class="sql-box-bar">
+                                <span>PostgreSQL Query</span>
+                                <button type="button" class="copy-sql-btn">Copy SQL</button>
+                            </div>
+<pre><code>SELECT t.subject_code, t.topic_no, stp.session_id,
+       CASE
+           WHEN GROUPING(stp.session_id) = 0 THEN 'Session'
+           WHEN GROUPING(t.topic_no) = 0 THEN 'Topic'
+           ELSE 'Subject'
+       END AS attendance_level,
+       ROUND(
+           100.0 * COUNT(*) FILTER (WHERE st.status = 'Present') /
+           NULLIF(COUNT(*) FILTER (WHERE st.status IN ('Present', 'Absent')), 0),
+           2
+       ) AS avg_attendance
+FROM status AS st
+JOIN session_topics AS stp ON st.session_id = stp.session_id
+JOIN topics AS t ON stp.topic_no = t.topic_no
+GROUP BY GROUPING SETS (
+    (t.subject_code, t.topic_no, stp.session_id),
+    (t.subject_code, t.topic_no),
+    (t.subject_code)
+)
+ORDER BY t.subject_code, t.topic_no, stp.session_id;</code></pre>
+                        </div>
+
+                        <div class="output-block">
+                            <div class="output-label">Sample Output <span>(27 rows — scroll to view all)</span></div>
+                            <div class="query-table-wrap">
+                                <table class="query-table">
+                                    <thead>
+                                        <tr>
+                                            <th>subject_code</th>
+                                            <th>topic_no</th>
+                                            <th>session_id</th>
+                                            <th>attendance_level</th>
+                                            <th>avg_attendance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>24ArGerU2401</td><td>25</td><td>M11L01</td><td>Session</td><td>0.00%</td></tr>
+                                        <tr><td>24ArGerU2401</td><td>25</td><td>—</td><td>Topic</td><td>0.00%</td></tr>
+                                        <tr><td>24ArGerU2401</td><td>26</td><td>M12L01</td><td>Session</td><td>100.00%</td></tr>
+                                        <tr><td>24ArGerU2401</td><td>26</td><td>—</td><td>Topic</td><td>100.00%</td></tr>
+                                        <tr><td>24ArGerU2401</td><td>29</td><td>M17L01</td><td>Session</td><td>0.00%</td></tr>
+                                        <tr><td>24ArGerU2401</td><td>29</td><td>—</td><td>Topic</td><td>0.00%</td></tr>
+                                        <tr class="summary-row"><td>24ArGerU2401</td><td>—</td><td>—</td><td><strong>Subject</strong></td><td><strong>33.33%</strong></td></tr>
+
+                                        <tr><td>24CsCmpU3101</td><td>5</td><td>M8L02</td><td>Session</td><td>66.67%</td></tr>
+                                        <tr><td>24CsCmpU3101</td><td>5</td><td>—</td><td>Topic</td><td>66.67%</td></tr>
+                                        <tr><td>24CsCmpU3101</td><td>21</td><td>M7L02</td><td>Session</td><td>66.67%</td></tr>
+                                        <tr><td>24CsCmpU3101</td><td>21</td><td>M9L02</td><td>Session</td><td>100.00%</td></tr>
+                                        <tr><td>24CsCmpU3101</td><td>21</td><td>—</td><td>Topic</td><td>80.00%</td></tr>
+                                        <tr class="summary-row"><td>24CsCmpU3101</td><td>—</td><td>—</td><td><strong>Subject</strong></td><td><strong>75.00%</strong></td></tr>
+
+                                        <tr><td>24CsCmpU3102</td><td>1</td><td>M8L01</td><td>Session</td><td>100.00%</td></tr>
+                                        <tr><td>24CsCmpU3102</td><td>1</td><td>—</td><td>Topic</td><td>100.00%</td></tr>
+                                        <tr><td>24CsCmpU3102</td><td>2</td><td>M8L01</td><td>Session</td><td>100.00%</td></tr>
+                                        <tr><td>24CsCmpU3102</td><td>2</td><td>—</td><td>Topic</td><td>100.00%</td></tr>
+                                        <tr class="summary-row"><td>24CsCmpU3102</td><td>—</td><td>—</td><td><strong>Subject</strong></td><td><strong>100.00%</strong></td></tr>
+
+                                        <tr><td>24CsMatU3301</td><td>7</td><td>M2L02</td><td>Session</td><td>57.14%</td></tr>
+                                        <tr><td>24CsMatU3301</td><td>7</td><td>—</td><td>Topic</td><td>57.14%</td></tr>
+                                        <tr><td>24CsMatU3301</td><td>11</td><td>M3L02</td><td>Session</td><td>66.67%</td></tr>
+                                        <tr><td>24CsMatU3301</td><td>11</td><td>—</td><td>Topic</td><td>66.67%</td></tr>
+                                        <tr><td>24CsMatU3301</td><td>12</td><td>M3L02</td><td>Session</td><td>66.67%</td></tr>
+                                        <tr><td>24CsMatU3301</td><td>12</td><td>—</td><td>Topic</td><td>66.67%</td></tr>
+                                        <tr><td>24CsMatU3301</td><td>17</td><td>M9L01</td><td>Session</td><td>66.67%</td></tr>
+                                        <tr><td>24CsMatU3301</td><td>17</td><td>—</td><td>Topic</td><td>66.67%</td></tr>
+                                        <tr class="summary-row"><td>24CsMatU3301</td><td>—</td><td>—</td><td><strong>Subject</strong></td><td><strong>63.16%</strong></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Query 7 -->
+                <article class="query-card">
+                    <button type="button" class="query-header" aria-expanded="false">
+                        <div class="query-meta">
+                            <span class="query-number">Q7</span>
+                            <div class="query-title-group">
+                                <h3 class="query-title">Topic Weightage &amp; Session Coverage Report</h3>
+                                <p class="query-desc">Shows every syllabus topic alongside its exam weightage, number of lectures taken, and exact session IDs.</p>
+                            </div>
+                        </div>
+                        <div class="query-header-right">
+                            <span class="query-tag tag-purple">Syllabus Analytics</span>
+                            <span class="query-chevron">▾</span>
+                        </div>
+                    </button>
+                    <div class="query-body">
+                        <div class="sql-box">
+                            <div class="sql-box-bar">
+                                <span>PostgreSQL Query</span>
+                                <button type="button" class="copy-sql-btn">Copy SQL</button>
+                            </div>
+<pre><code>SELECT t.subject_code, t.topic_no, t.topic_name, t.weightage,
+       COUNT(DISTINCT stp.session_id) AS sessions_covered,
+       STRING_AGG(DISTINCT stp.session_id, ', ' ORDER BY stp.session_id) AS sessions
+FROM topics AS t
+JOIN session_topics AS stp ON t.topic_no = stp.topic_no
+GROUP BY t.subject_code, t.topic_no, t.topic_name, t.weightage
+ORDER BY t.subject_code, t.topic_no;</code></pre>
+                        </div>
+
+                        <div class="output-block">
+                            <div class="output-label">Sample Output <span>(11 rows)</span></div>
+                            <div class="query-table-wrap">
+                                <table class="query-table">
+                                    <thead>
+                                        <tr>
+                                            <th>subject_code</th>
+                                            <th>topic_no</th>
+                                            <th>topic_name</th>
+                                            <th>weightage</th>
+                                            <th>sessions_covered</th>
+                                            <th>sessions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>24ArGerU2401</td><td>25</td><td>Buchstabeiren</td><td>3 Marks</td><td>1</td><td>M11L01</td></tr>
+                                        <tr><td>24ArGerU2401</td><td>26</td><td>Vorstellung</td><td>2 Marks</td><td>1</td><td>M12L01</td></tr>
+                                        <tr><td>24ArGerU2401</td><td>29</td><td>Artikel</td><td>5 Marks</td><td>1</td><td>M17L01</td></tr>
+                                        <tr><td>24CsCmpU3101</td><td>5</td><td>Counting Sort</td><td>3 Marks</td><td>1</td><td>M8L02</td></tr>
+                                        <tr><td>24CsCmpU3101</td><td>21</td><td>Types of data structure</td><td>—</td><td>2</td><td>M7L02, M9L02</td></tr>
+                                        <tr><td>24CsCmpU3102</td><td>1</td><td>Specialisation</td><td>2 Marks</td><td>1</td><td>M8L01</td></tr>
+                                        <tr><td>24CsCmpU3102</td><td>2</td><td>Users of DBMS</td><td>—</td><td>1</td><td>M8L01</td></tr>
+                                        <tr><td>24CsMatU3301</td><td>7</td><td>The Pigeonhole Principle</td><td>5 Marks</td><td>1</td><td>M2L02</td></tr>
+                                        <tr><td>24CsMatU3301</td><td>11</td><td>Eulers Theorem</td><td>—</td><td>1</td><td>M3L02</td></tr>
+                                        <tr><td>24CsMatU3301</td><td>12</td><td>Fermats Theorem</td><td>—</td><td>1</td><td>M3L02</td></tr>
+                                        <tr><td>24CsMatU3301</td><td>17</td><td>Euclidean Theorem</td><td>5 Marks</td><td>1</td><td>M9L01</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">About The Project</h2>
+                <p class="section-subtitle">Bridging the gap between technology and education</p>
+            </div>
+            <div class="about-content">
+                <p>The Student Attendance System was developed by <strong>Shashank, Rehan And Satish</strong> to eliminate the inefficiencies of manual roll calls and paper-based tracking. Recognizing the daily challenges faced by educational institutions in maintaining accurate records, this platform was built to provide a seamless, digital-first approach to classroom management.</p>
+                <p>Our core mission is to empower educators with real-time data, save valuable teaching time, and foster a transparent environment where students can easily monitor their own academic consistency through structured, daily session logs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Have questions or need technical support? We're here to help.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <div class="info-card">
+                        <h3 class="feature-title">📍 Location</h3>
+                        <p class="feature-text">Pune, Maharashtra</p>
+                    </div>
+                    <div class="info-card">
+                        <h3 class="feature-title">✉️ Email Address</h3>
+                        <p class="feature-text">shankspeaks1@gmail.com</p>
+                    </div>
+                    <div class="info-card">
+                        <h3 class="feature-title">📞 Phone Number</h3>
+                        <p class="feature-text">+91 9341330563</p>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <form class="contact-form" action="#" method="POST">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="subject" placeholder="Subject / Query Type" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Type your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Student Attendance System. All rights reserved.</p>
+    </footer>
+
+    <!-- Interactive Script for Supported Queries Accordion & Copy SQL -->
+    <script>
+        const queryCards = document.querySelectorAll('.query-card');
+        const toggleAllBtn = document.getElementById('toggleAllQueries');
+
+        function updateToggleAllLabel() {
+            const allOpen = Array.from(queryCards).every(card => card.classList.contains('open'));
+            toggleAllBtn.textContent = allOpen ? 'Collapse All Queries' : 'Expand All Queries';
+        }
+
+        queryCards.forEach(card => {
+            const headerBtn = card.querySelector('.query-header');
+            headerBtn.addEventListener('click', () => {
+                const isOpen = card.classList.toggle('open');
+                headerBtn.setAttribute('aria-expanded', isOpen);
+                updateToggleAllLabel();
+            });
+        });
+
+        toggleAllBtn.addEventListener('click', () => {
+            const shouldOpen = !Array.from(queryCards).every(card => card.classList.contains('open'));
+            queryCards.forEach(card => {
+                card.classList.toggle('open', shouldOpen);
+                card.querySelector('.query-header').setAttribute('aria-expanded', shouldOpen);
+            });
+            updateToggleAllLabel();
+        });
+
+        document.querySelectorAll('.copy-sql-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const codeText = btn.closest('.sql-box').querySelector('code').textContent;
+                navigator.clipboard.writeText(codeText).then(() => {
+                    const original = btn.textContent;
+                    btn.textContent = 'Copied!';
+                    btn.classList.add('copied');
+                    setTimeout(() => {
+                        btn.textContent = original;
+                        btn.classList.remove('copied');
+                    }, 1500);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
